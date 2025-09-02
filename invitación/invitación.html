@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victoria's baby</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <!DOCTYPE html>
+  <html lang="es">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invitación – Baby Shower</title>
+    <meta name="description" content="Invitación con cuenta regresiva, ubicación y confirmación por WhatsApp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #faf7ff;
+        --card: #ffffff;
+        --ink: #edb2ff;
+        --muted: #6b7280;
+        --accent: #c9a9e6;
+        /* violeta */
+        --accent-2: #f59e0b;
+        /* ámbar suave */
+        --ring: rgba(139, 92, 246, .35);
+        --radius: 20px;
+      }
+
+      * {
+        box-sizing: border-box
+      }
+
+      html,
+      body {
+        height: 100%
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(1200px 600px at 100% -100%, #efe9ff 0%, transparent 60%),
+          radial-gradient(1200px 600px at -10% -50%, #fff4d6 0%, transparent 60%),
+          var(--bg);
+        color: var(--ink);
+        font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      }
+
+      .wrap {
+        max-width: 960px;
+        margin-inline: auto;
+        padding: 32px 20px 72px
+      }
+
+      .card {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url("imagenes/fondo.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0.5;
+        /* 👈 aquí controlas la opacidad del fondo (60%) */
+        z-index: 0;
+        /* queda atrás */
+      }
+
+      .card>* {
+        position: relative;
+        z-index: 1;
+        /* 👈 asegura que el contenido quede encima */
+      }
+
+      header.hero {
+        padding: 40px 24px;
+        text-align: center;
+        position: relative;
+        isolation: isolate;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 2%;
+
+      }
+
+      .pill {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid #eee;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      h1 {
+        margin: 12px 0 4px;
+        font-size: clamp(28px, 6vw, 44px);
+        line-height: 1.05
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-weight: 400
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin: 24px auto 0;
+        max-width: 720px
+      }
+
+      .timebox {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 16px;
+        padding: 16px 10px;
+        text-align: center;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .05);
+      }
+
+      .timebox .num {
+        font-size: clamp(24px, 6vw, 40px);
+        font-weight: 700
+      }
+
+      .timebox .lab {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: .04em;
+        text-transform: uppercase
+      }
+
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin: 26px auto 0;
+        max-width: 720px
+      }
+
+      .btn {
+        appearance: none;
+        border: none;
+        border-radius: 14px;
+        padding: 12px 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .2s transform, .2s box-shadow;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-size: 15px
+      }
+
+      .btn:active {
+        transform: translateY(1px)
+      }
+
+      .btn.primary {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 10px 20px rgba(139, 92, 246, .25)
+      }
+
+      .btn.secondary {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid #e6e6e6
+      }
+
+      .btn.ghost {
+        background: transparent;
+        color: var(--accent);
+        border: 1px dashed var(--accent)
+      }
+
+      #regalos {
+        padding: 20px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      #regalos h2 {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      #invitado {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+      }
+
+      #regalo {
+        margin-top: 15px;
+        font-size: 1em;
+        color: #444;
+      }
+
+      .oculto {
+        display: none;
+      }
+
+      .vico {
+        font-family: "Great Vibes", cursive;
+        font-size: 3em;
+        font-style: normal;
+      }
+
+      .butterfly {
+        position: absolute;
+        width: 60px;
+        height: auto;
+        pointer-events: none;
+        opacity: 0.8;
+        animation: fly linear infinite;
+      }
+
+      @keyframes fly {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+          opacity: 0;
+        }
+
+        10% {
+          opacity: 1;
+        }
+
+        50% {
+          transform: translate(200px, -200px) rotate(30deg);
+        }
+
+        100% {
+          transform: translate(-200px, -400px) rotate(-30deg);
+          opacity: 0;
+        }
+      }
+
+
+      .content {
+        padding: 28px 20px
+      }
+
+      .section {
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+        gap: 24px;
+        align-items: start
+      }
+
+      .section h2 {
+        margin: 0 0 10px;
+        font-size: 22px
+      }
+
+      p {
+        margin: 0 0 14px;
+        color: #374151
+      }
+
+      .card-mini {
+        border: 1px solid #eee;
+        border-radius: 14px;
+        padding: 30px;
+        height: 360px;
+        background: #fff
+      }
+
+      .rsvp-card {
+        padding: 18px;
+        border: 1px solid #eee;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #fff, #fff8f1)
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px
+      }
+
+      label {
+        font-size: 12px;
+        color: #6b7280
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 12px;
+        border-radius: 12px;
+        border: 1px solid #e6e6e6;
+        outline: none;
+        font: inherit;
+        background: #fff;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        box-shadow: 0 0 0 4px var(--ring)
+      }
+
+      footer {
+        text-align: center;
+        color: #3e3b42;
+        font-size: 18px
+      }
+
+      ;
+
+      @media (max-width: 820px) {
+        .section {
+          grid-template-columns: 1fr;
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, 1fr)
+        }
+      }
+
+      .confirm-carousel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        /* izquierda Confirmar asistencia | derecha Carrusel */
+        gap: 24px;
+        align-items: stretch;
+        /* ambas columnas con la misma altura */
+        margin-top: 20px;
+      }
+
+      .carousel {
+        position: relative;
+        width: 100%;
+        /* height: 100%; */
+        /* iguala altura con Confirmar asistencia */
+        min-height: 280px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #ffffff;
+        /* fondo blanco como las tarjetas */
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      .carousel .slide {
+        display: none;
+        object-fit: cover;
+        height: 100%;
+      }
+
+      .carousel .slide.active {
+        display: block;
+      }
+
+      .carousel img,
+      .carousel video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .biblia {
+        font-size: 16px;
+
+      }
+    </style>
+  </head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header class="hero">
+        <span class="pill" id="when-pill">Dom, 05 Oct 2025 · 11:00 a. m.</span>
+        <h1 id="event-title">¡La dulce espera está por terminar!</h1>
+        <p class="subtitle">¡Te invitamos a celebrar el baby shower de nuestra pequeña princesa que viene en camino!
+          Dios nos ha mostrado su amor infinito con su existencia. Pronto habrá una nueva sonrisa iluminando nuetsras
+          vidas y con una inmensa alegría preparamos su llegada. Sus papitos Jhohan y Angie
+          Con mucho amor preparamos la bienvenida de nuestra princesita
+        <p class="vico">Shelcy Victoria</p>
+        <p class="final">Tu presencia es muy importante en este día súper especial para mis papis y para mi.
+          ¡Te esperamos!</p>
+
+        <div class="grid" role="timer" aria-live="polite" aria-label="Cuenta regresiva al evento">
+          <div class="timebox">
+            <div class="num" id="dd">00</div>
+            <div class="lab">Días</div>
+          </div>
+          <div class="timebox">
+            <div class="num" id="hh">00</div>
+            <div class="lab">Horas</div>
+          </div>
+          <div class="timebox">
+            <div class="num" id="mm">00</div>
+            <div class="lab">Minutos</div>
+          </div>
+          <div class="timebox">
+            <div class="num" id="ss">00</div>
+            <div class="lab">Segundos</div>
+          </div>
+        </div>
+
+        <!-- Contenedor para mariposas -->
+        <div id="butterflies"></div>
+        <script src="butterflies.js"></script>
+
+        <div class="cta">
+          <a id="btn-rsvp" class="btn primary" href="#rsvp">Confirmar asistencia</a>
+          <a id="btn-maps" class="btn secondary" target="_blank" rel="noopener">Ver ubicación</a>
+          <button id="btn-calendar" class="btn ghost" type="button">Agregar al calendario</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="section">
+          <div class="rsvp-card" id="rsvp">
+            <h2>Confirmar asistencia</h2>
+            <form id="rsvpForm">
+              <div class="row">
+                <div>
+                  <label for="name">Tu nombre</label>
+                  <input id="name" name="name" required placeholder="Escribe tu nombre" />
+                </div>
+                <div>
+                  <label for="guests">Acompañantes</label>
+                  <select id="guests" name="guests">
+                    <option value="0" selected>0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row" style="margin-top:12px">
+                <div>
+                  <label for="attend">¿Asistirás?</label>
+                  <select id="attend" name="attend">
+                    <option value="Sí" selected>Sí</option>
+                    <option value="No">No</option>
+                    <option value="Tal vez">Tal vez</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="message">Mensaje (opcional)</label>
+                  <input id="message" name="message" placeholder="Ej: Llegaré 10 min tarde" />
+                </div>
+              </div>
+              <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+                <button type="submit" class="btn primary">Enviar por WhatsApp</button>
+                <button type="reset" class="btn secondary">Limpiar</button>
+              </div>
+              <p class="subtitle" style="margin-top:8px">Se abrirá WhatsApp con tu confirmación lista para enviar.</p>
+            </form>
+          </div>
+          <div class="card-mini">
+            <h2>Detalles del evento</h2>
+            <p><strong>Fecha y hora:</strong> <span id="detail-date">Domingo 05 de Octubre de 2025, 11:00 a. m.</span>
+            </p>
+            <p><strong>Lugar:</strong> <span id="detail-place">Calle 12 # 29- 95 Casa de Oración San Francisco,
+                funza (tenemos servicio de parqueadero)</span></p>
+            <p><strong>Dress code:</strong> Asistir de color blanco</p>
+            <p class="biblia">NOTA:
+              ¡Contamos con parqueadero completamente gratuito!
+              No olvides llevar tus tennis para un grandioso partido de fútbol.
+              Les agradecemos de antemano su puntualidad.
+            </p>
+          </div>
+
+          <!-- Carrusel -->
+          <div class="carousel card">
+            <div class="slide active">
+              <img src="imagenes/papis.jpg" alt="Foto 1"></img>
+            </div>
+            <div class="slide">
+              <img src="imagenes/caja.jpg" autoplay muted loop></img>
+            </div>
+            <div class="slide">
+              <img src="imagenes/papatos.jpg" alt="Foto 2">
+            </div>
+            <div class="slide">
+              <img src="imagenes/vico.jpg" alt="Foto 2">
+            </div>
+            <div class="slide">
+              <video src="video/revelacion.mp4 (1).mp4" controls></video>
+            </div>
+            <footer>
+              <span id="footer-year"></span>
+            </footer>
+          </div>
+        
+          <section id="regalos">
+  <h2>Asignación de Regalos</h2>
+  <select id="invitado">
+    <option value="">-- Selecciona tu nombre --</option>
+    <option value="Angel Guevara">Angel Guevara</option>
+    <option value="Adriana Guevara">Adriana Guevara</option>
+    <option value="Abdenago Bernal">Abdenago Bernal</option>
+    <option value="Valentina Bernal y Pareja">Valentina Bernal y Pareja</option>
+    <option value="Laura Guerrero">Laura Guerrero</option>
+    <option value="Matilde Guevara y Esposo">Matilde Guevara y Esposo</option>
+    <option value="Michel Guevara y pareja">Michel Guevara y pareja</option>
+    <option value="Sebastian Guevara y Pareja">Sebastian Guevara y Pareja</option>
+    <option value="angelica guavara y pareja">angelica guavara y pareja</option>
+    <option value="yomara guevara y familia">yomara guevara y familia</option>
+    <option value="tatiana guevara y juan">tatiana guevara y juan</option>
+    <option value="brigida cañon">brigida cañon</option>
+    <option value="israel Bernal y esposa">israel Bernal y esposa</option>
+    <option value="ricardo bernal">ricardo bernal</option>
+    <option value="marcela bernal y familia">marcela bernal y familia</option>
+    <option value="jose bernal y esposa">jose bernal y esposa</option>
+    <option value="cristian bernal">cristian bernal</option>
+    <option value="leidy bernal">leidy bernal</option>
+    <option value="euripides bernal y familia">euripides bernal y familia</option>
+    <option value="nelly bernal y pareja">nelly bernal y pareja</option>
+    <option value="alex bernal y pareja">alex bernal y pareja</option>
+    <option value="euclides bernal y familia">euclides bernal y esposa</option>
+    <option value="maicol bernal">maicol bernal</option>
+    <option value="katerin Bernal y matias">katerin Bernal y matias</option>
+    <option value="samuel Bernal y familia">samuel Bernal y familia</option>
+    <option value="natalia Bernal y pareja">natalia Bernal y pareja</option>
+    <option value="mery Bernal y familia">mery Bernal y familia</option>
+    <option value="maria Bernal y esposo">maria Bernal y esposo</option>
+    <option value="Andrea bernal y luciana">Andrea bernal y luciana</option>
+    <option value="celmira Bernal">celmira Bernal</option>
+    <option value="lina Bernal y familia">lina Bernal y familia</option>
+    <option value="maria paula Bernal">maria paula Bernal</option>
+    <option value="Shelcy y esposo">Shelcy y esposo</option>
+    <option value="David Muñoz">David Muñoz</option>
+    <option value="Oscar morales">Oscar morales</option>
+    <option value="Pedro villasmil">Pedro villasmil</option>
+    <option value="Ángel Vega">Ángel Vega</option>
+    <option value="Juan Restrepo">Juan Restrepo</option>
+    <option value="Juan Carlos leon y familia">Juan Carlos leon y familia</option>
+    <option value="Jesús Maria leon">Jesús Maria leon</option>
+    <option value="David Gutiérrez y pareja">David Gutiérrez y pareja</option>
+    <option value="Stiven Salcedo y familia">Stiven Salcedo y familia</option>
+    <option value="Karen Arévalo">Karen Arévalo</option>
+    <option value="Cristian Amaya y familia">Cristian Amaya y familia</option>
+    <option value="natalia Gutiérrez y pareja">natalia Gutiérrez y pareja</option>
+    <option value="Andres Martínez">Andres Martínez</option>
+    <option value="Angie Barreto">Angie Barreto</option>
+    <option value="Oscar peñuela e hija">Oscar peñuela e hija</option>
+    <option value="Luis Guzmán e hija">Luis Guzmán e hija</option>
+    <option value="Stiven pinzon y pareja">Stiven pinzon y pareja</option>
+    <option value="Diego Molina">Diego Molina</option>
+    <option value="Brayan triviño">Brayan triviño</option>
+    <option value="Paola y Kevin">Paola y Kevin</option>
+    <option value="juli manrique">juli manrique</option>
+    <option value="Jonathan y Tania">Jonathan y Tania</option>
+    <option value="Don Juan y familia">Don Juan y familia</option>
+    <option value="Felipe Jiménez y Yurany amu">Felipe Jiménez y Yurany amu</option>
+    <option value="Mónica y Belarmino Jiménez">Mónica y Belarmino Jiménez</option>
+    <option value="Luis Carlos y maria fernanda">Luis Carlos y maria fernanda</option>
+    <option value="Bis abuela Cecilia Sepúlveda">Bis abuela Cecilia Sepúlveda</option>
+    <option value="Bis abuelo Ramón fontalvo">Bis abuelo Ramón fontalvo</option>
+    <option value="Wilson jimenez y esposa">Wilson jimenez y esposa</option>
+    <option value="yurani fontalvo y familia">yurani fontalvo y familia</option>
+    <option value="Hilda y javier fontalvo">Hilda y javier fontalvo</option>
+    <option value="Julián fontalvo">Julián fontalvo</option>
+    <option value="Anderson fontalvo e hijo">Anderson fontalvo e hijo</option>
+    <option value="Yina fontalvo y familia">Yina fontalvo y familia</option>
+    <option value="Jeison Jiménez y Marly">Jeison Jiménez y Marly</option>
+    <option value="Osman fontalvo y sirley">Osman fontalvo y sirley</option>
+    <option value="Kevin Jiménez y pareja">Kevin Jiménez y pareja</option>
+    <option value="Dila jimenez y familia">Dila jimenez y familia</option>
+    <option value="Brayan fontalvo e hijo">Brayan fontalvo e hijo</option>
+    <option value="Edward Jimenez">Edward Jimenez</option>
+    <option value="Cristian mora y Tatiana">Cristian mora y Tatiana</option>
+    <option value="Nicolás mora e Ingrid">Nicolás mora e Ingrid</option>
+    <option value="Jose mora y Eva">Jose mora y Eva</option>
+    <option value="Jhon corredin">Jhon corredin</option>
+    <option value="Jhohana Marcela">Jhohana Marcela</option>
+    <option value="Yaneth fontalvo">Yaneth fontalvo</option>
+    <option value="Isabel fontalvo">Isabel fontalvo</option>
+    <option value="Santiago Bernal">Santiago Bernal</option>
+    <option value="Juan Diego Bernal">Juan Diego Bernal</option>
+    <option value="Don Ernesto pulido">Don Ernesto pulido</option>
+    <option value="Don Hernando bulla">Don Hernando bulla</option>
+    <option value="Maira merchan">Maira merchan</option>
+    <option value="Marta y Luis gaitan">Marta y Luis gaitan</option>
+  </select>
+
+  <!-- 👇 Aquí ya está fuera del <select> -->
+  <div id="regalo" class="oculto">
+    <p><strong>Tu regalo asignado es:</strong></p>
+    <p id="texto-regalo"></p>
+  </div>
+</section>
+
+        </div>
+
+
+        <script>
+          // ==================== CONFIGURA AQUÍ TU EVENTO ====================
+          const EVENT = {
+            title: 'La dulce espera está por terminar...',
+            // Usa fecha/hora exactas con zona horaria local. Formato ISO 8601.
+            // Ejemplo: 2025-10-05T12:38:00-05:00 (05 Oct 2025 · 11:00 a. m. Bogotá GMT-5)
+            datetimeISO: '2025-10-05T11:00:00-05:00',
+            place: 'Casa de Oración San Francisco',
+            address: 'Calle 12 # 29- 95, Funza',
+            // Número con indicativo país sin + ni espacios. Ej: Colombia 57 + número
+            whatsappNumber: '573124962228',
+            // Búsqueda o URL de Google Maps (usa query para que funcione simple en móviles)
+            mapsQuery: "https://www.google.com/maps/place/Casa+de+retiros+San+Francisco+de+las+Hermanas+Franciscanas+Misioneras+de+Maria+Auxiliadora/@4.7180841,-74.2246159,15z/",
+};
+          // ==================================================================
+
+          const $ = (s) => document.querySelector(s);
+
+          // Rellena textos base
+          $('#event-title').textContent = EVENT.title;
+
+          const eventDate = new Date(EVENT.datetimeISO);
+          const dateOptsFull = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' };
+          const dateOptsShort = { weekday: 'short', day: '2-digit', month: 'short', hour: 'numeric', minute: '2-digit' };
+          const locale = 'es-CO';
+
+          const prettyFull = new Intl.DateTimeFormat(locale, dateOptsFull).format(eventDate);
+          const prettyShort = new Intl.DateTimeFormat(locale, dateOptsShort).format(eventDate)
+            .replaceAll('.', '');
+          $('#detail-date').textContent = capitalize(prettyFull);
+          $('#when-pill').textContent = prettyShort;
+
+          $('#detail-place').textContent = `${EVENT.place}, ${EVENT.address}`;
+
+          // Botón de mapas
+          let mapsURL = "";
+
+            if (EVENT.mapsQuery) {
+              // Caso 1: le pasas solo dirección
+              mapsURL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(EVENT.mapsQuery)}`;
+            } else if (EVENT.mapsURL) {
+              // Caso 2: le pasas un link de Google Maps
+              mapsURL = EVENT.mapsURL;
+            }
+
+            const btnMaps = document.getElementById("btn-maps");
+            btnMaps.href = mapsURL;
+
+          // Botón calendario (ICS dinámico)
+          $('#btn-calendar').addEventListener('click', () => {
+            const dtStart = toICSDate(eventDate);
+            // Duración por defecto 3 horas
+            const dtEnd = toICSDate(new Date(eventDate.getTime() + 3 * 60 * 60 * 1000));
+            const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Invitacion//ES\nBEGIN:VEVENT\nUID:${Date.now()}@invitacion\nDTSTAMP:${toICSDate(new Date())}\nDTSTART:${dtStart}\nDTEND:${dtEnd}\nSUMMARY:${escapeICS(EVENT.title)}\nLOCATION:${escapeICS(EVENT.place + ', ' + EVENT.address)}\nDESCRIPTION:${escapeICS('¡Te esperamos!')}\nEND:VEVENT\nEND:VCALENDAR`;
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `Invitacion-${slugify(EVENT.title)}.ics`;
+            document.body.appendChild(a); a.click(); a.remove();
+            URL.revokeObjectURL(url);
+          });
+
+          // Envío de RSVP por WhatsApp
+          $('#rsvpForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = $('#name').value.trim();
+            const guests = $('#guests').value;
+            const attend = $('#attend').value;
+            const message = $('#message').value.trim();
+
+            const parts = [
+              `Hola, soy ${name}.`,
+              `¿Asistiré al babyshower? ${attend}.`,
+              `iré con ${guests} acompañante.`
+            ];
+            if (message) parts.push(`Nota: ${message}`);
+            const text = encodeURIComponent(parts.join(' '));
+            const wa = `https://wa.me/${EVENT.whatsappNumber}?text=${text}`;
+            window.open(wa, '_blank');
+          });
+
+          // Cuenta regresiva
+          const elD = $('#dd'), elH = $('#hh'), elM = $('#mm'), elS = $('#ss');
+          const tick = () => {
+            const now = new Date();
+            const diff = eventDate.getTime() - now.getTime();
+            if (diff <= 0) {
+              elD.textContent = '00'; elH.textContent = '00'; elM.textContent = '00'; elS.textContent = '00';
+              document.querySelector('[role="timer"]').setAttribute('aria-label', '¡El evento ha comenzado!');
+              return; // detener, opcional: podrías lanzar confeti aquí :)
+            }
+            const sec = Math.floor(diff / 1000);
+            const d = Math.floor(sec / (3600 * 24));
+            const h = Math.floor((sec % (3600 * 24)) / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = sec % 60;
+            elD.textContent = String(d).padStart(2, '0');
+            elH.textContent = String(h).padStart(2, '0');
+            elM.textContent = String(m).padStart(2, '0');
+            elS.textContent = String(s).padStart(2, '0');
+          };
+          tick();
+          setInterval(tick, 1000);
+
+          // Utils
+          function capitalize(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+          }
+          function slugify(str) {
+            return str.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+          }
+          function toICSDate(d) {
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
+          }
+          function escapeICS(s) {
+            return (s || '').replace(/[\\;,\n]/g, (m) => ({ "\\": "\\\\", ";": "\\;", ",": "\\,", "\n": "\\n" }[m]));
+          }
+
+
+
+          // Lista de regalos asignados
+          const regalos = {
+            "Angel Guevara": "Pañales etapa 0 y regalo sorpresa.",
+            "Adriana Guevara": "Pañales etapa 0, Cobija y almohada de lactancia",
+            "Abdenago Bernal": "Pañales etapa 0, Bacinilla y tapete antideslizante",
+            "Valentina Bernal y Pareja": "Pañales etapa 0 y primera muda (0 meses)",
+            "Laura Guerrero": "Pañales etapa 1 y vajilla anti derrames",
+            "Matilde Guevara y Esposo": "Pañales etapa 1 y Tina de baño plegable",
+            "Michel Guevara y pareja": "Pañales etapa 1 y Kit de perfume arruru",
+            "Sebastian Guevara y Pareja": "Pañales etapa 1 y Kit de cuidado para bebé",
+            "angelica guavara y pareja": "Pañal etapa 1 y 	kit de aseo",
+            "yomara guevara y familia": "Pañal etapa 1	y pijama termica y medias (0-3 meses)",
+            "tatiana guevara y juan": "Pañal etapa 1 y colchon cambiador y sábanas",
+            "brigida cañon": "Pañal etapa 1 y Conjunto (0-3 meses)",
+            "israel Bernal y esposa": "Pañal etapa 2 y Conjunto (6 meses)",
+            "ricardo bernal": "Pañal etapa 2 y semanario (6meses)",
+            "marcela bernal y familia": "Pañal etapa 2 y kit de aseo para baño",
+            "jose bernal y esposa": "Pañal etapa 2 y Conjunto (6 meses)",
+            "cristian bernal": "Pañal etapa 2	pijama y termica (0-3 meses)",
+            "leidy bernal": "Pañal etapa 2 y Conjunto (9-12 meses)",
+            "euripides bernal y familia": "Pañal etapa 2	y pijama (3-6 meses)",
+            "nelly bernal y pareja": "Pañal etapa 2 y	Semanario (0-3 meses)",
+            "alex bernal y pareja": "Pañal etapa 3	y cobija",
+            "euclides bernal y familia": "Pañal etapa 3	y Conjunto (6 meses)",
+            "maicol bernal": "Pañal etapa 3	y Conjunto (9-12 meses)",
+            "katerin Bernal y matias": "Pañal etapa 3 y	Conjunto (0-3 meses)",
+            "samuel Bernal y familia": "Pañal etapa 3 yMonitor de bebé",
+            "natalia Bernal y pareja": "Pañal etapa 3 y	Pijama (6 meses)",
+            "mery Bernal y familia": "Pañal etapa 3	y Juego de teteros",
+            "maria Bernal y esposo": "Pañal etapa 3 y	kit de aseo",
+            "Andre Bernal y luciana": "Pañal etapa 3 y Conjunto	(6 meses)",
+            "celmira Bernal": "Pañal etapa 3 y Regalo sorpresa",
+            "lina Bernal y familia": "Pañal etapa 3	y Conjunto	(9-12 meses)",
+            "maria paula Bernal": "Pañal etapa 3 y	pijama termica	(6 meses)",
+            "Shelcy y esposo": "Pañal etapa 3	y Fular",
+            "David Muñoz": "Pañal etapa 3, y Fular",
+            "Oscar morales": "Pañal etapa 3 y Conjunto (6 meses)",
+            "Pedro villasmil": "Pañal etapa 3 y kit de aseo para baño",
+            "Ángel Vega": "Pañal etapa 3, Conjunto 3-6 meses",
+            "Juan Restrepo": "Pañal etapa 3, Conjunto 9-12 meses",
+            "Juan Carlos leon y familia": "Pañitos, nido anti reflujo",
+            "Jesús Maria leon": "Pañitos, Semanario de bodies y medias 6 meses",
+            "David Gutiérrez y pareja": "Pañitos, semanario 6 meses",
+            "Stiven Salcedo y familia": "Pañitos, cobija",
+            "Karen Arévalo": "Pañitos, Kit arruru",
+            "Cristian Amaya y familia": "Pañitos, Conjunto 9-12 meses",
+            "natalia Gutiérrez y pareja": "Pañitos, pijama 3-6 meses",
+            "Andres Martínez": "Pañitos, semanario 6 meses",
+            "Angie Barreto": "Pañitos, bata de baño",
+            "Oscar peñuela e hija": "Pañitos, Semanario de bodies y medias 3-6 meses",
+            "Luis Guzmán e hija": "Pañitos, semanario 3-6 meses",
+            "Stiven pinzon y pareja": "Pañitos, Juego de baberos gorritos y medias 0-3 meses",
+            "Diego Molina": "Pañitos, kit de toalla",
+            "Brayan triviño": "Pañitos, pijama 0-3 meses",
+            "Paola y Kevin": "Pañitos, sleeping termico",
+            "juli manrique": "Pañitos, Pijama 6 meses",
+            "Jonathan y Tania": "Pañal etapa 1, Cama cuna",
+            "Don Juan y familia": "Pañal etapa 1, Regalo sorpresa",
+            "Felipe Jiménez y Yurany amu": "Pañal etapa 1, Corral Colecho",
+            "Mónica y Belarmino Jiménez": "Pañal etapa 2, Coche",
+            "Luis Carlos y maria fernanda": "Pañal etapa 2, gimnasio didactico",
+            "Bis abuela Cecilia Sepúlveda": "Pañal etapa 2, Conjunto 6 meses",
+            "Bis abuelo Ramón fontalvo": "Pañal etapa 2, Conjunto 9-12 meses",
+            "Wilson jimenez y esposa": "Pañal etapa 2, semanario 6 meses",
+            "yurani fontalvo y familia": "Pañal etapa 2, bodies y medias 6 meses",
+            "Hilda y javier fontalvo": "Pañal etapa 2, semanario 6 meses",
+            "Julián fontalvo": "Pañal etapa 2, pijama 9-12 meses",
+            "Anderson fontalvo e hijo": "Pañal etapa 2, Conjunto 9-12 meses",
+            "Yina fontalvo y familia": "Pañal etapa 2, Conjunto 9-12 meses",
+            "Jeison Jiménez y Marly": "Pañal etapa 1, Kit de aseo para baño",
+            "Osman fontalvo y sirley": "Pañal etapa 1, Pijama 9-12 meses",
+            "Kevin Jiménez y pareja": "Pañal etapa 1, Semanario de camisas 0-3 meses",
+            "Dila jimenez y familia": "Pañal etapa 1, Conjunto 6 meses",
+            "Brayan fontalvo e hijo": "Pañal etapa 2, Kit de toallas",
+            "Edward Jimenez": "Pañal etapa 2, Kit de perfume arruru",
+            "Cristian mora y Tatiana": "Pañal etapa 2, Carrito organizador",
+            "Nicolás mora e Ingrid": "Pañal etapa 2, Silla comedor",
+            "Jose mora y Eva": "Pañal etapa 2, kit de aseo",
+            "Jhon corredin": "Pañal etapa 2, Silla mesedora",
+            "Jhohana Marcela": "Pañitos, sleeping termico",
+            "Yaneth fontalvo": "Pañitos, Juego de Baberos",
+            "Isabel fontalvo": "Pañitos, Baberos",
+            "Santiago Bernal": "Pañitos, Pijama 0-3 meses",
+            "Juan Diego Bernal": "Pañitos, Pijama 6 meses",
+            "Don Ernesto pulido": "Pañal etapa 1, Regalo sorpresa",
+            "Don Hernando bulla": "Pañal etapa 0, Regalo sorpresa",
+            "Maira merchan": "Pañal etapa 0, Tapete de juegos",
+            "Marta y Luis gaitan": "Pañal etapa 0, Kit de aseo"
+
+          };
+
+          const selectInvitado = document.getElementById("invitado");
+            const regaloDiv = document.getElementById("regalo");
+            const textoRegalo = document.getElementById("texto-regalo");
+
+            selectInvitado.addEventListener("change", () => {
+              const nombre = selectInvitado.value;
+              if (regalos[nombre]) {
+                textoRegalo.textContent = regalos[nombre];
+                regaloDiv.classList.remove("oculto");
+              } else {
+                regaloDiv.classList.add("oculto");
+              }
+            });
+
+        </script>
+
+        <script>
+          let index = 0;
+          const slides = document.querySelectorAll('.carousel .slide');
+
+          function showSlide(i) {
+            slides.forEach((s, idx) => {
+              s.classList.toggle('active', idx === i);
+            });
+          }
+
+          // Cambia cada 1 minuto (60000 ms)
+          setInterval(() => {
+            index = (index + 1) % slides.length;
+            showSlide(index);
+          }, 12000);
+
+          showSlide(index);
+        </script>
+
+</body>
+
+</html>
+
+</head>
+
+<body>
+
+</body>
+
+</html>
